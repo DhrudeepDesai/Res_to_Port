@@ -15,6 +15,10 @@ portfolio site that you can preview, open in a new tab, or download as a single 
 More screenshots: 
 [error handling](docs/screenshots/02-error-invalid-file.png) 
 
+## Project Demo
+
+[▶ Watch Project Demo](https://drive.google.com/file/d/1nl0rdzJUPkJ3WR0lObfjn0TZ6tNg94aI/view?usp=sharing)
+
 ---
 
 ## Quick start

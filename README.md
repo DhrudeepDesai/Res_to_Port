@@ -26,7 +26,7 @@ More screenshots:
 Requires **Python 3.10+**. No Node build step, no database, no API key.
 
 ```bash
-git clone <this-repo-url> resume-to-portfolio
+git clone <https://github.com/DhrudeepDesai/Res_to_Port> resume-to-portfolio
 cd resume-to-portfolio
 python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements.txt

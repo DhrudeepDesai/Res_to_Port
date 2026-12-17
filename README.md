@@ -12,11 +12,8 @@ portfolio site that you can preview, open in a new tab, or download as a single 
 |---|---|---|
 | ![Portfolio hero](docs/screenshots/06-portfolio-hero.png) | ![Mobile](docs/screenshots/09-portfolio-mobile.png) | ![Dark](docs/screenshots/08-portfolio-dark.png) |
 
-More screenshots: [result preview](docs/screenshots/03-result-preview.png) ·
-[mobile preview toggle](docs/screenshots/04-result-mobile-preview.png) ·
-[extracted data view](docs/screenshots/05-extracted-data.png) ·
-[error handling](docs/screenshots/02-error-invalid-file.png) ·
-[full portfolio page](docs/screenshots/07-portfolio-full.png)
+More screenshots: 
+[error handling](docs/screenshots/02-error-invalid-file.png) 
 
 ---
 

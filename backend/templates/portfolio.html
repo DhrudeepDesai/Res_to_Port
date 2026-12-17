@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+{# Generated portfolio: one self-contained file (inline CSS/JS, no external requests). #}
+{% set c = p.contact %}
+{% set name = p.name or "Portfolio" %}
+{% set ns = namespace(n=0) %}
+{% macro num() %}{% set ns.n = ns.n + 1 %}{{ "%02d"|format(ns.n) }}{% endmacro %}
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ name }}{% if p.headline %} — {{ p.headline }}{% endif %}</title>
+<meta name="description" content="{{ (p.summary or p.headline or name)|truncate(155) }}">
+<meta property="og:title" content="{{ name }}">
+<style>
+:root{
+  --bg:#f5f3ee;--surface:#ffffff;--ink:#16171b;--muted:#5c5f67;--line:#e2ddd2;--accent:#c2410c;--accent-soft:#fbe7dc;
+  --chip:#efebe3;--shadow:0 1px 2px rgba(20,20,20,.04),0 8px 24px -12px rgba(20,20,20,.12);
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+  --max:1120px;
+}
+[data-theme="dark"]{
+  --bg:#0f1014;--surface:#17191f;--ink:#eceae4;--muted:#a1a4ad;--line:#2a2d35;--accent:#fb8a4c;--accent-soft:#2b1c14;
+  --chip:#20232a;--shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px -14px rgba(0,0,0,.6);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;z-index:100}
+.skip:focus{left:8px}
+
+/* nav */
+header.nav{position:sticky;top:0;z-index:50;backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);
+  background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid transparent;transition:border-color .3s}
+header.nav.scrolled{border-bottom-color:var(--line)}
+.nav-inner{display:flex;align-items:center;gap:24px;height:68px}
+.mark{font:600 15px var(--mono);letter-spacing:.08em;text-decoration:none;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.mark span{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--ink);color:var(--bg);font-size:13px}
+.nav-links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{font-size:14px;text-decoration:none;color:var(--muted);padding:7px 12px;border-radius:999px;white-space:nowrap;transition:color .2s,background .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--ink);background:var(--chip)}
+.theme{flex:none;width:38px;height:38px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.theme svg{width:17px;height:17px}
+[data-theme="dark"] .moon,[data-theme="light"] .sun{display:none}
+
+/* hero */
+.hero{padding:88px 0 72px;position:relative}
+.eyebrow{font:500 12.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
+.hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(44px,8vw,96px);line-height:1;letter-spacing:-.025em;margin:22px 0 18px}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.headline{font-size:clamp(19px,2.4vw,25px);color:var(--muted);max-width:760px;line-height:1.4}
+.hero-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:56px;align-items:end}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.chip-link{display:inline-flex;align-items:center;gap:8px;font-size:14px;text-decoration:none;padding:9px 15px;border:1px solid var(--line);
+  border-radius:999px;background:var(--surface);transition:border-color .2s,transform .2s}
+.chip-link:hover{border-color:var(--ink);transform:translateY(-1px)}
+.chip-link svg{width:15px;height:15px;flex:none;opacity:.8}
+.chip-link.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.facts{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--shadow)}
+.facts dl{display:grid;gap:16px}
+.facts dt{font:500 11.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.facts dd{font-size:15.5px;line-height:1.45;margin-top:3px}
+.stats{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border-top:1px solid var(--line);margin-top:20px;padding-top:18px;text-align:center}
+.stats b{display:block;font:500 30px/1 var(--serif)}
+.stats small{font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+
+/* sections */
+section.block{padding:72px 0;border-top:1px solid var(--line)}
+.sec-head{display:grid;grid-template-columns:220px 1fr;gap:40px;margin-bottom:36px;align-items:baseline}
+.sec-num{font:500 13px var(--mono);color:var(--accent);letter-spacing:.1em}
+.sec-head h2{font:500 clamp(30px,4vw,44px)/1.1 var(--serif);letter-spacing:-.015em}
+.indent{margin-left:260px}
+.about p{font-size:clamp(18px,2vw,21px);line-height:1.7;max-width:780px}
+
+/* experience timeline */
+.timeline{list-style:none}
+.timeline>li{display:grid;grid-template-columns:220px 1fr;gap:40px;padding:28px 0;border-bottom:1px dashed var(--line)}
+.timeline>li:last-child{border-bottom:0}
+.when{font:500 13px var(--mono);color:var(--muted);padding-top:5px}
+.when .loc{display:block;font-family:var(--sans);font-size:13.5px;margin-top:4px}
+.role{font-size:20px;font-weight:600;letter-spacing:-.01em}
+.org{color:var(--accent);font-weight:500;margin-top:2px}
+ul.points{margin-top:14px;display:grid;gap:9px;list-style:none}
+ul.points li{position:relative;padding-left:22px;color:var(--muted)}
+ul.points li::before{content:"";position:absolute;left:2px;top:.72em;width:9px;height:1.5px;background:var(--accent)}
+
+/* projects */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:28px;display:flex;flex-direction:column;
+  box-shadow:var(--shadow);transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.card-top{display:flex;justify-content:space-between;align-items:center;font:500 12.5px var(--mono);color:var(--muted)}
+.card h3{font:500 25px/1.2 var(--serif);margin:16px 0 8px;letter-spacing:-.01em}
+.card p.desc{color:var(--muted)}
+.card ul.points{margin-top:10px;font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto;padding-top:22px}
+.tag{font:500 12.5px var(--mono);padding:5px 10px;border-radius:7px;background:var(--chip);color:var(--ink)}
+.card a.repo{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--accent);font-weight:500;font-size:14px}
+.card a.repo:hover{text-decoration:underline}
+
+/* skills */
+.skills{display:grid;gap:4px}
+.skill-row{display:grid;grid-template-columns:220px 1fr;gap:40px;padding:18px 0;border-bottom:1px dashed var(--line)}
+.skill-row:last-child{border-bottom:0}
+.skill-row h3{font:500 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:6px}
+.skill-row .tags{padding:0;margin:0}
+.skill-row .tag{font:500 14.5px var(--sans);padding:7px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
+
+/* education */
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.edu .card h3{font-size:22px;margin-top:12px}
+.score{align-self:flex-start;display:inline-block;margin-top:14px;font:600 13px var(--mono);color:var(--accent);background:var(--accent-soft);padding:5px 10px;border-radius:7px}
+.edu .details{margin-top:12px;color:var(--muted);font-size:14.5px}
+
+/* recognition */
+.recog{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.recog h3{font:500 13px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.recog ul{list-style:none;display:grid;gap:12px}
+.recog li{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:15px 18px 15px 48px;position:relative}
+.recog li svg{position:absolute;left:17px;top:17px;width:18px;height:18px;color:var(--accent)}
+
+/* contact */
+.contact{padding:96px 0 80px;border-top:1px solid var(--line);text-align:center}
+.contact h2{font:500 clamp(38px,6vw,72px)/1.05 var(--serif);letter-spacing:-.02em;margin:18px 0 26px}
+.contact .eyebrow{justify-content:center}
+.contact .eyebrow::after{content:"";width:28px;height:1px;background:currentColor}
+.big-mail{font:500 clamp(18px,2.6vw,26px) var(--sans);color:var(--accent);text-decoration:none;border-bottom:2px solid currentColor;word-break:break-all}
+.contact .chips{justify-content:center}
+footer{border-top:1px solid var(--line);padding:26px 0;font-size:13.5px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* motion */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+/* responsive */
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr;gap:36px}
+  .sec-head,.timeline>li,.skill-row{grid-template-columns:1fr;gap:8px}
+  .indent{margin-left:0}
+  .grid{grid-template-columns:1fr}
+  .hero{padding:56px 0 52px}
+  section.block{padding:56px 0}
+}
+@media (max-width:560px){
+  .wrap{padding:0 18px}
+  .mark b{display:none}
+  .nav-inner{gap:12px}
+  .card{padding:22px}
+  .stats b{font-size:25px}
+}
+@media print{header.nav,.theme{display:none}.reveal{opacity:1;transform:none}body{background:#fff}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+{% set icon_mail %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>{% endset %}
+{% set icon_phone %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>{% endset %}
+{% set icon_pin %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>{% endset %}
+{% set icon_link %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>{% endset %}
+{% set icon_gh %}<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17.3 4.8 18.3 5.1 18.3 5.1c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>{% endset %}
+{% set icon_in %}<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg>{% endset %}
+{% set icon_award %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></svg>{% endset %}
+{% set icon_cert %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{% endset %}
+
+{% macro contact_chips(primary_mail=true) %}
+  {% if c.email and primary_mail %}<a class="chip-link primary" href="mailto:{{ c.email }}">{{ icon_mail }}{{ c.email }}</a>{% endif %}
+  {% if c.linkedin|safe_url %}<a class="chip-link" href="{{ c.linkedin|safe_url }}" target="_blank" rel="noopener">{{ icon_in }}LinkedIn</a>{% endif %}
+  {% if c.github|safe_url %}<a class="chip-link" href="{{ c.github|safe_url }}" target="_blank" rel="noopener">{{ icon_gh }}GitHub</a>{% endif %}
+  {% if c.website|safe_url %}<a class="chip-link" href="{{ c.website|safe_url }}" target="_blank" rel="noopener">{{ icon_link }}{{ c.website|pretty_url }}</a>{% endif %}
+  {% for l in c.other_links %}{% if l.url|safe_url %}<a class="chip-link" href="{{ l.url|safe_url }}" target="_blank" rel="noopener">{{ icon_link }}{{ l.label }}</a>{% endif %}{% endfor %}
+  {% if c.phone %}<a class="chip-link" href="tel:{{ c.phone|replace(' ', '') }}">{{ icon_phone }}{{ c.phone }}</a>{% endif %}
+  {% if c.location %}<span class="chip-link">{{ icon_pin }}{{ c.location }}</span>{% endif %}
+{% endmacro %}
+
+<header class="nav" id="top">
+  <div class="wrap nav-inner">
+    <a class="mark" href="#top" aria-label="Back to top"><span>{{ p.name|initials }}</span><b>{{ name }}</b></a>
+    <nav class="nav-links" aria-label="Sections">
+      {% for anchor, label in nav %}<a href="#{{ anchor }}">{{ label }}</a>{% endfor %}
+    </nav>
+    <button class="theme" type="button" aria-label="Toggle dark mode" onclick="toggleTheme()">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow reveal">{% if c.location %}Based in {{ c.location }}{% else %}Portfolio{% endif %}</p>
+        {% set parts = name.split(' ') %}
+        <h1 class="reveal">{% if parts|length > 1 %}{{ parts[:-1]|join(' ') }} <em>{{ parts[-1] }}</em>{% else %}{{ name }}{% endif %}</h1>
+        {% if p.headline %}<p class="headline reveal">{{ p.headline }}</p>{% endif %}
+        <div class="chips reveal">
+          {% if c.email %}<a class="chip-link primary" href="mailto:{{ c.email }}">{{ icon_mail }}Get in touch</a>{% endif %}
+          {% if p.projects %}<a class="chip-link" href="#projects">View projects →</a>{% endif %}
+          {% if c.linkedin|safe_url %}<a class="chip-link" href="{{ c.linkedin|safe_url }}" target="_blank" rel="noopener" aria-label="LinkedIn">{{ icon_in }}LinkedIn</a>{% endif %}
+          {% if c.github|safe_url %}<a class="chip-link" href="{{ c.github|safe_url }}" target="_blank" rel="noopener" aria-label="GitHub">{{ icon_gh }}GitHub</a>{% endif %}
+        </div>
+      </div>
+      {% set latest = p.experience[0] if p.experience else None %}
+      {% set edu = p.education[0] if p.education else None %}
+      {% set ns2 = namespace(skills=0) %}{% for g in p.skills %}{% set ns2.skills = ns2.skills + g['items']|length %}{% endfor %}
+      {% if latest or edu or p.projects or ns2.skills %}
+      <aside class="facts reveal" aria-label="At a glance">
+        <dl>
+          {% if latest %}<div><dt>Recent role</dt><dd>{{ latest.title or '' }}{% if latest.organization %}{% if latest.title %} · {% endif %}{{ latest.organization }}{% endif %}</dd></div>{% endif %}
+          {% if edu %}<div><dt>Education</dt><dd>{{ edu.degree or edu.institution }}{% if edu.degree and edu.institution %}<br><span style="color:var(--muted)">{{ edu.institution }}</span>{% endif %}</dd></div>{% endif %}
+        </dl>
+        {% if p.projects or p.experience or ns2.skills %}<div class="stats">
+          {% if p.projects %}<div><b>{{ p.projects|length }}</b><small>Project{{ 's' if p.projects|length != 1 }}</small></div>{% endif %}
+          {% if p.experience %}<div><b>{{ p.experience|length }}</b><small>Role{{ 's' if p.experience|length != 1 }}</small></div>{% endif %}
+          {% if ns2.skills %}<div><b>{{ ns2.skills }}</b><small>Skill{{ 's' if ns2.skills != 1 }}</small></div>{% endif %}
+        </div>{% endif %}
+      </aside>
+      {% endif %}
+    </div>
+  </section>
+
+  {% if p.summary %}
+  <section class="block about" id="about">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="sec-num">{{ num() }} / ABOUT</span><h2>About me</h2></div>
+      <p class="indent reveal">{{ p.summary }}</p>
+    </div>
+  </section>
+  {% endif %}
+
+  {% if p.experience %}
+  <section class="block" id="experience">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="sec-num">{{ num() }} / EXPERIENCE</span><h2>Where I've worked</h2></div>
+      <ol class="timeline">
+        {% for e in p.experience %}
+        <li class="reveal">
+          <div class="when">{{ e.dates or '' }}{% if e.location %}<span class="loc">{{ e.location }}</span>{% endif %}</div>
+          <div>
+            <h3 class="role">{{ e.title or e.organization }}</h3>
+            {% if e.title and e.organization %}<p class="org">{{ e.organization }}</p>{% endif %}
+            {% if e.highlights %}<ul class="points">{% for h in e.highlights %}<li>{{ h }}</li>{% endfor %}</ul>{% endif %}
+          </div>
+        </li>
+        {% endfor %}
+      </ol>
+    </div>
+  </section>
+  {% endif %}
+
+  {% if p.projects %}
+  <section class="block" id="projects">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="sec-num">{{ num() }} / PROJECTS</span><h2>Selected work</h2></div>
+      <div class="grid">
+        {% for pr in p.projects %}
+        <article class="card reveal">
+          <div class="card-top"><span>{{ "%02d"|format(loop.index) }}</span><span>{{ pr.dates or '' }}</span></div>
+          <h3>{{ pr.name }}</h3>
+          {% if pr.description %}<p class="desc">{{ pr.description }}</p>{% endif %}
+          {% if pr.highlights %}<ul class="points">{% for h in pr.highlights[:4] %}<li>{{ h }}</li>{% endfor %}</ul>{% endif %}
+          {% if pr.tech or pr.link %}
+          <div class="tags">
+            {% for t in pr.tech %}<span class="tag">{{ t }}</span>{% endfor %}
+          </div>
+          {% if pr.link|safe_url %}<p style="margin-top:16px"><a class="repo" href="{{ pr.link|safe_url }}" target="_blank" rel="noopener">View project ↗</a></p>{% endif %}
+          {% endif %}
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+  {% if p.skills %}
+  <section class="block" id="skills">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="sec-num">{{ num() }} / SKILLS</span><h2>Toolkit</h2></div>
+      <div class="skills">
+        {% for g in p.skills %}
+        <div class="skill-row reveal">
+          <h3>{{ g.category or ('Core skills' if p.skills|length == 1 else 'Other') }}</h3>
+          <div class="tags">{% for s in g['items'] %}<span class="tag">{{ s }}</span>{% endfor %}</div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+  {% if p.education %}
+  <section class="block" id="education">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="sec-num">{{ num() }} / EDUCATION</span><h2>Education</h2></div>
+      <div class="edu">
+        {% for e in p.education %}
+        <article class="card reveal">
+          <div class="card-top"><span>{{ e.dates or '' }}</span><span>{{ e.location or '' }}</span></div>
+          <h3>{{ e.degree or e.institution }}</h3>
+          {% if e.degree and e.institution %}<p class="desc">{{ e.institution }}</p>{% endif %}
+          {% if e.score %}<span class="score">{{ e.score }}</span>{% endif %}
+          {% for d in e.details %}<p class="details">{{ d }}</p>{% endfor %}
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+  {% if p.certifications or p.achievements %}
+  <section class="block" id="recognition">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="sec-num">{{ num() }} / RECOGNITION</span><h2>{% if p.certifications and p.achievements %}Certifications &amp; achievements{% elif p.certifications %}Certifications{% else %}Achievements{% endif %}</h2></div>
+      <div class="recog">
+        {% if p.certifications %}
+        <div class="reveal"><h3>Certifications</h3><ul>{% for x in p.certifications %}<li>{{ icon_cert }}{{ x }}</li>{% endfor %}</ul></div>
+        {% endif %}
+        {% if p.achievements %}
+        <div class="reveal"><h3>Achievements &amp; leadership</h3><ul>{% for x in p.achievements %}<li>{{ icon_award }}{{ x }}</li>{% endfor %}</ul></div>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+  {% if not c.is_empty() %}
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <p class="eyebrow reveal">{{ num() }} / Contact</p>
+      <h2 class="reveal">Let's talk.</h2>
+      {% if c.email %}<a class="big-mail reveal" href="mailto:{{ c.email }}">{{ c.email }}</a>{% endif %}
+      {% if c.email and (c.linkedin or c.github or c.website or c.other_links or c.phone or c.location) or not c.email %}
+      <div class="chips reveal">{{ contact_chips(primary_mail=false) }}</div>
+      {% endif %}
+    </div>
+  </section>
+  {% endif %}
+</main>
+
+<footer>
+  <div class="wrap"><span>© {{ year }} {{ name }}</span><span>Generated from a resume · <a href="#top">Back to top ↑</a></span></div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement, key="portfolio-theme";
+  try{var saved=localStorage.getItem(key);if(saved)root.dataset.theme=saved;else if(matchMedia("(prefers-color-scheme: dark)").matches)root.dataset.theme="dark";}catch(e){}
+  window.toggleTheme=function(){root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";try{localStorage.setItem(key,root.dataset.theme)}catch(e){}};
+  var nav=document.querySelector("header.nav");
+  addEventListener("scroll",function(){nav.classList.toggle("scrolled",scrollY>8)},{passive:true});
+  var items=document.querySelectorAll(".reveal");
+  if(!("IntersectionObserver" in window)){items.forEach(function(el){el.classList.add("in")});return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{rootMargin:"0px 0px -8% 0px"});
+  items.forEach(function(el){io.observe(el)});
+  var links={};document.querySelectorAll(".nav-links a").forEach(function(a){links[a.getAttribute("href").slice(1)]=a});
+  var so=new IntersectionObserver(function(es){es.forEach(function(e){var a=links[e.target.id];if(a&&e.isIntersecting){Object.values(links).forEach(function(x){x.classList.remove("active")});a.classList.add("active")}})},{rootMargin:"-45% 0px -50% 0px"});
+  document.querySelectorAll("main section[id]").forEach(function(s){so.observe(s)});
+})();
+</script>
+</body>
+</html>

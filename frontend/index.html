@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Folio — Resume to Portfolio</title>
+<meta name="description" content="Upload a PDF resume and get a professional, responsive portfolio website in seconds.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2316171b'/><text x='16' y='22' font-family='Georgia' font-size='18' fill='%23fb8a4c' text-anchor='middle'>F</text></svg>">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="/"><span class="brand-mark">F</span>Folio<span class="brand-sub">Resume → Portfolio</span></a>
+    <span class="engine" id="engine" title="Which parser the server is using"><span class="dot"></span><span id="engine-label">Checking server…</span></span>
+  </div>
+</header>
+
+<main>
+  <!-- ============================== Upload view ============================== -->
+  <section id="upload-view" class="wrap upload-view">
+    <div class="intro">
+      <p class="kicker">Resume in, website out</p>
+      <h1>Turn your resume into a <em>portfolio</em> in seconds.</h1>
+      <p class="lede">Upload a PDF. Folio reads it, organises your education, experience, projects and skills,
+        and builds a responsive personal website you can open, share or download. No forms to fill in.</p>
+      <ul class="promises">
+        <li>Only uses what's in your resume. Nothing is invented.</li>
+        <li>Empty sections are left out automatically.</li>
+        <li>Download a single HTML file you can host anywhere.</li>
+      </ul>
+    </div>
+
+    <div class="panel">
+      <form id="upload-form" novalidate>
+        <label class="drop" id="drop" for="file-input">
+          <input id="file-input" type="file" accept="application/pdf,.pdf" hidden>
+          <svg class="drop-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M14 6h14l10 10v24a2 2 0 0 1-2 2H14a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" stroke="currentColor" stroke-width="2.2"/><path d="M28 6v10h10" stroke="currentColor" stroke-width="2.2"/><path d="M24 34V22m0 0-5 5m5-5 5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="drop-title" id="drop-title">Drop your resume here</span>
+          <span class="drop-sub" id="drop-sub">or <u>browse files</u> · PDF only · up to <span id="max-mb">5</span> MB</span>
+        </label>
+
+        <div class="file-row" id="file-row" hidden>
+          <span class="file-badge">PDF</span>
+          <span class="file-meta"><b id="file-name"></b><small id="file-size"></small></span>
+          <button type="button" class="link-btn" id="clear-file">Remove</button>
+        </div>
+
+        <div class="alert" id="error" role="alert" hidden></div>
+
+        <button class="btn primary block" id="submit" type="submit" disabled>
+          <span class="btn-label">Generate my portfolio</span><span class="spinner" aria-hidden="true"></span>
+        </button>
+      </form>
+
+      <ol class="steps" id="steps" aria-label="Progress">
+        <li data-step="upload"><span class="step-dot"></span><div><b>Upload</b><small>Validate the PDF</small></div></li>
+        <li data-step="extract"><span class="step-dot"></span><div><b>Extract</b><small>Read text and links</small></div></li>
+        <li data-step="structure"><span class="step-dot"></span><div><b>Structure</b><small>Find sections and entries</small></div></li>
+        <li data-step="generate"><span class="step-dot"></span><div><b>Generate</b><small>Build the website</small></div></li>
+      </ol>
+
+      <div class="samples">
+        <span>No resume handy? Try a sample:</span>
+        <button type="button" class="pill" data-sample="alex_sharma_fullstack.pdf">Full-stack dev</button>
+        <button type="button" class="pill" data-sample="priya_verma_data.pdf">Data science</button>
+        <button type="button" class="pill" data-sample="jordan_lee_classic.pdf">Classic layout</button>
+        <button type="button" class="pill" data-sample="rohan_mehta_minimal.pdf">Minimal fresher</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== Result view ============================== -->
+  <section id="result-view" class="result-view" hidden>
+    <div class="wrap result-head">
+      <div>
+        <p class="kicker" id="result-kicker">Portfolio ready</p>
+        <h2 id="result-name">Your portfolio</h2>
+        <p class="result-meta" id="result-meta"></p>
+      </div>
+      <div class="actions">
+        <a class="btn primary" id="open-site" target="_blank" rel="noopener">Open website ↗</a>
+        <a class="btn" id="download-site">Download HTML</a>
+        <button class="btn ghost" id="again" type="button">Upload another</button>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="warnings" id="warnings" hidden></div>
+      <div class="tabs" role="tablist">
+        <button role="tab" class="tab active" data-tab="preview" aria-selected="true">Preview</button>
+        <button role="tab" class="tab" data-tab="data" aria-selected="false">Extracted data</button>
+        <div class="device-toggle" id="device-toggle" role="group" aria-label="Preview size">
+          <button type="button" class="active" data-device="desktop">Desktop</button>
+          <button type="button" data-device="mobile">Mobile</button>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="panel-preview">
+        <div class="frame-shell" id="frame-shell">
+          <div class="frame-bar"><i></i><i></i><i></i><span id="frame-url"></span></div>
+          <iframe id="preview" title="Generated portfolio preview" loading="lazy"></iframe>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="panel-data" hidden>
+        <div class="data-grid">
+          <div class="section-list" id="section-list"></div>
+          <div class="json-wrap">
+            <div class="json-head"><span>profile.json</span><button class="link-btn" id="copy-json" type="button">Copy</button></div>
+            <pre id="json"></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot wrap">Built for the Work2Hire Full Stack assessment · Flask · pdfplumber · Jinja2 · vanilla JS</footer>
+<script src="/app.js"></script>
+</body>
+</html>
